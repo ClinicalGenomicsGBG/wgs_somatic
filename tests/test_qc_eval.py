@@ -36,7 +36,7 @@ def test_qc_status_pass_file_and_email(
     sex.write_text("female\n")
     passfile = tmp_path / "sample.QC_PASS"
     emails = []
-    monkeypatch.setattr(qc_eval, "send_email_qc", lambda subject, body: emails.append(subject))
+    monkeypatch.setattr(qc_eval, "mail", lambda subject, body: emails.append(subject))
 
     status, _ = qc_eval.evaluate_coverage(coverage, stype, paired)
     assert status == expected_status
