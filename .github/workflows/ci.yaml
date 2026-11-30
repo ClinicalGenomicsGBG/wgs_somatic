@@ -16,18 +16,21 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Conda environment
+        id: conda
         uses: conda-incubator/setup-miniconda@v3
         with:
           environment-file: environment.yml
-          activate-environment: wgs_somatic
+          activate-environment: wgs_somatic_env
           auto-activate: false
           conda-remove-defaults: true
-
-      - name: Install linting tools
-        run: pip install ruff mypy
 
       - name: Run ruff
         run: ruff check .
 
       - name: Run mypy
+        if: ${{ !cancelled() && steps.conda.outcome == 'success' }}
         run: mypy .
+
+      - name: Run pytest
+        if: ${{ !cancelled() && steps.conda.outcome == 'success' }}
+        run: pytest

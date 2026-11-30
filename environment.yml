@@ -18,7 +18,11 @@ dependencies:
 - vcftools=0.1.16
 - xlsxwriter=3.0.8
 - pyvcf=0.6.8
+- pip
 - pip:
     - biopython==1.77
     - slims-python-api==6.8.0
+    - pytest==8.3.4
+    - ruff==0.9.10
+    - mypy==1.15.0
 prefix: /clinical/exec/wgs_somatic/env/wgs_somatic_env
