@@ -10,6 +10,7 @@ import re
 import sys
 import threading
 from datetime import datetime, timezone
+from pathlib import Path
 
 from definitions import LAUNCHER_CONFIG_PATH, ROOT_DIR, WRAPPER_CONFIG_PATH
 from launch_snakemake import analysis_main, copy_results, get_timestamp, yearly_stats
@@ -199,12 +200,11 @@ def submit_pipeline(tumorsample, normalsample, gender, outpath, config, logger, 
     return outputdir
 
 
-def wrapper(instrument=None, outpath=None, send_email=False, qc_stop=False):
+def wrapper(instrument=None, outpath=None, config=False, send_email=False, qc_stop=False):
     '''Automatic wrapper function'''
     
     # === Setup run ===
     try:
-        config = read_config(WRAPPER_CONFIG_PATH)
         wrapper_log_path = config["wrapper_log_path"]
         logger = setup_logger('wrapper', os.path.join(wrapper_log_path, f'{instrument}_WS_wrapper.log'))
 
@@ -356,9 +356,8 @@ def wrapper(instrument=None, outpath=None, send_email=False, qc_stop=False):
         end_email(Rctx.run_name, ok_samples, bad_samples, qc_stats)
 
 
-def manual(tumorsample=None, normalsample=None, outpath=None, copyresults=False, qcsummary=False, send_email=False, qc_stop=False):
+def manual(tumorsample=None, normalsample=None, config=None, outpath=None, copyresults=False, qcsummary=False, send_email=False, qc_stop=False):
     '''Manual pipeline submission'''
-    config = read_config(WRAPPER_CONFIG_PATH)
     wrapper_log_path = config["wrapper_log_path"]
     logger = setup_logger('wrapper', os.path.join(wrapper_log_path, 'Manual_WS_wrapper.log'))
 
@@ -441,17 +440,25 @@ def main():
     parser.add_argument('-o', '--outpath', help='Manually specify the path where the outputdir will go', required=False)
     parser.add_argument('-c', '--copyresults', help='Copy the results from a manual run to webstore', required=False, action='store_true', default=False)
     parser.add_argument('-q', '--qcsummary', help='Create combined qc summary for the run', required=False, action='store_true', default=False)
-    parser.add_argument('-e', '--send_email', action="store_true", help="Send warning mail if QC fail",required=False,default=False)
+    parser.add_argument('-e', '--send_email', action="store_true", help="Send email about pipeline progress", required=False,default=False)
     parser.add_argument('-s', '--qc_stop', action="store_true", help="Stop pipeline if QC fail", required=False, default=False)
 
     args = parser.parse_args()
-    
+
+    config = read_config(WRAPPER_CONFIG_PATH)
+    email_path = config["email_config_path"]
+
+    if args.send_email and not email_path.is_file():
+        parser.error(
+            f"Email configuration file not found: {config.email_config_path}"
+        )
+
     if args.instrument:
         if args.tumorsample or args.normalsample or args.copyresults:
             parser.warning("When specifying --instrument, --tumorsample, --normalsample and --copyresults are ignored.")
-        wrapper(args.instrument, args.outpath, args.send_email, args.qc_stop)
+        wrapper(args.instrument, args.outpath, config, args.send_email, args.qc_stop)
     elif args.tumorsample or args.normalsample:
-        manual(args.tumorsample, args.normalsample, args.outpath, args.copyresults, args.qcsummary, args.send_email, args.qc_stop)
+        manual(args.tumorsample, args.normalsample, args.outpath, config, args.copyresults, args.qcsummary, args.send_email, args.qc_stop)
     else:
         parser.error("You must specify either --instrument or --tumorsample/--normalsample.")
 

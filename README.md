@@ -63,7 +63,9 @@ python wrapper.py \
 - If you only specify -t or -n a tumor-only or normal-only run will be performed, respectively
 - If `--copyresults` is included, the results will be copied to webstore `configs/launcher_config.json: "resultdir_hg38"`
 - if `--qcsummary` is included, a QCsummary of the run is provided on webstore for the laboratory `configs/launcher_config.json: "wgsadmin_dir"`
-- Submit pipeline with --send_email to turn mailing behavior on.
+- Email notifications are disabled by default. Use `--send_email` to enable them.
+- To use email notifications, create `configs/mail_config.yaml` using `configs/mail_config.example.yaml` as a template. The configuration file is ignored by Git and must be created locally.
+- If `--send_email` is specified but `mail_config.yaml` is missing, the wrapper will stop before starting the pipeline.
 - Run pipeline with --qc_stop to stop pipeline if read thresholds are not met. Normally wanted for routine cron runs
 
 ### Standalone snakemake run
@@ -102,7 +104,6 @@ python launch_snakemake.py \
       --outputdir <Same directory as specified when running the pipeline> \
       --onlycopyresults
     ```
-- Submit pipeline with --send_email to turn mailing behavior on.
 - Run pipeline with --qc_stop to stop pipeline if read thresholds are not met.
 
 ### Dependencies
