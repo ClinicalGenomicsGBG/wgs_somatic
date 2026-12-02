@@ -356,7 +356,7 @@ def wrapper(instrument=None, outpath=None, config=False, send_email=False, qc_st
         end_email(Rctx.run_name, ok_samples, bad_samples, qc_stats)
 
 
-def manual(tumorsample=None, normalsample=None, config=None, outpath=None, copyresults=False, qcsummary=False, send_email=False, qc_stop=False):
+def manual(tumorsample=None, normalsample=None, outpath=None, config=False, copyresults=False, qcsummary=False, send_email=False, qc_stop=False):
     '''Manual pipeline submission'''
     wrapper_log_path = config["wrapper_log_path"]
     logger = setup_logger('wrapper', os.path.join(wrapper_log_path, 'Manual_WS_wrapper.log'))
@@ -446,7 +446,7 @@ def main():
     args = parser.parse_args()
 
     config = read_config(WRAPPER_CONFIG_PATH)
-    email_path = config["email_config_path"]
+    email_path = Path(config["email_config_path"])
 
     if args.send_email and not email_path.is_file():
         parser.error(
