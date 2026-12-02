@@ -71,7 +71,7 @@ class SlimsSample:
 
         return self._fastq
 
-    def get_runtag(self):
+    def get_runtag(self, logger):
         records = slims_connection.fetch(
             'Content',
             conjunction()
@@ -83,13 +83,15 @@ class SlimsSample:
             raise Exception(f'No FASTQ records found for {self.sample_name}.')
 
         run_tags = {record.cntn_cstm_runTag.value for record in records}
+        run_tag = next(iter(run_tags))
 
         if len(run_tags) > 1:
-            raise Exception(
-                f'Multiple run tags found for {self.sample_name}: {run_tags}'
+            logger.warning(
+                f"Multiple run tags found for {self.sample_name}: {run_tags}.\n"
+                f"Using {run_tag}."
             )
 
-        return run_tags.pop()
+        return run_tag
 
 def translate_slims_info(record):
     sample_name = record.cntn_id.value
