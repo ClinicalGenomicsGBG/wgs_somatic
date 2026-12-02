@@ -392,7 +392,7 @@ def manual(tumorsample=None, normalsample=None, outpath=None, copyresults=False,
 
     dna_info = translate_slims_info(sample_info.dna)
     gender = dna_info["gender"]
-    run_tag = sample_info.get_runtag()
+    run_tag = sample_info.get_runtag(logger)
 
     threads = []
     outputdir = submit_pipeline(tumorsample, normalsample, gender, outpath, config, logger, threads, send_email, qc_stop)
