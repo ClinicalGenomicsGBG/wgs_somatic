@@ -1,0 +1,13 @@
+# Copy this file to mail_config.yaml before using email notifications.
+
+smtp_server: smtp.example.com
+sender: pipeline@example.com
+
+clinicians:
+  - clinician@example.com
+
+lab:
+  - lab@example.com
+
+bioinfo:
+  - bioinfo@example.com

@@ -113,14 +113,15 @@
             "dbsnp": "/clinical/exec/wgs_somatic/dependencies/ncbi/hg38/GRCh38.dbSNP156.vcf.gz",
             "hg38ref": "yes"
         },
-       "generate_tdf":
+        "generate_tdf":
         {
            "igvtools_jar_path": "/clinical/exec/wgs_somatic/env/wgs_somatic_env/share/igvtools-2.3.75-1/igvtools.jar",
-           "igvtools_memory_limit": "32768m"
+           "igvtools_memory_limit": "32768m",
+           "ncbi_chrom_sizes": "/clinical/exec/wgs_somatic/dependencies/ncbi/hg38/GCA_000001405.15_GRCh38_no_alt_analysis_set.chrom.sizes"
         },
         "canvas":
         {
-            "annotate_ref": "/clinical/exec/wgs_somatic/dependencies/refseq/hg38/RefseqAll_ncbiRefSeq_hg38_GenesGenepredictions.gtf"            
+            "annotate_ref": "/clinical/exec/wgs_somatic/dependencies/refseq/hg38/RefseqAll_ncbiRefSeq_hg38_GenesGenepredictions.gtf"
         },
         "share_to_resultdir":
         {

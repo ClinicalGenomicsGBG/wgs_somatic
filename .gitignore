@@ -6,3 +6,4 @@ workflows/scripts/b_allele_igv_plot/__pycache__/
 yearly_stats.txt
 *.swp
 tmp*
+configs/mail_config.yaml
